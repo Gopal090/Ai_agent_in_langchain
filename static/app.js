@@ -225,7 +225,9 @@ document.querySelectorAll(".example").forEach((b) => b.addEventListener("click",
 fetch("/api/health")
   .then((r) => r.json())
   .then((h) => {
-    $("model-badge").textContent = h.model;
+    // Show the provider (Groq) and the model name without its publisher prefix.
+    $("model-badge").textContent = `Groq · ${h.model.split("/").pop()}`;
+    $("model-badge").title = `Model: ${h.model} (served by Groq)`;
     $("model-badge").hidden = false;
     if (!h.groq_key_configured) {
       $("status-pill").textContent = "GROQ_API_KEY not set";
