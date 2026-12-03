@@ -34,7 +34,7 @@ GROQ_API_KEY=your-key-here
 uvicorn app.main:app --reload
 ```
 
-Open http://localhost:8000.
+Then open the link shown in the terminal in your browser.
 
 ## Author
 
