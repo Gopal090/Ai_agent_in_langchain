@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Agent in LangChain</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 8V4"/><circle cx="12" cy="3" r="1"/><circle cx="9" cy="14" r="1.2" fill="currentColor"/><circle cx="15" cy="14" r="1.2" fill="currentColor"/>
+        </svg>
+      </span>
+      <span>LangChain <strong>Agent</strong></span>
+      <span id="model-badge" class="badge" hidden></span>
+    </div>
+    <div class="top-actions">
+      <span id="status-pill" class="pill" hidden></span>
+      <button id="new-chat" type="button" class="btn ghost">New chat</button>
+    </div>
+  </header>
+
+  <main id="chat" class="chat">
+    <section id="welcome" class="welcome">
+      <h1>An AI agent that can search the web and check the weather</h1>
+      <p class="muted">Ask anything. The agent decides which tools to use, step by step, and shows you its work.</p>
+      <div class="tools-row">
+        <span class="tool-tag search">Web search</span>
+        <span class="tool-tag weather">Live weather</span>
+      </div>
+      <div class="examples">
+        <button type="button" class="example">Find the capital of Madhya Pradesh, then find its current weather condition</button>
+        <button type="button" class="example">Is it warmer in Delhi or in Dubai right now?</button>
+        <button type="button" class="example">Who is the current CEO of Google, and where was he born?</button>
+        <button type="button" class="example">Search for recent news about AI agents and summarize it</button>
+      </div>
+    </section>
+    <div id="messages" class="messages" aria-live="polite"></div>
+  </main>
+
+  <footer class="composer-wrap">
+    <form id="composer" class="composer" autocomplete="off">
+      <label for="input" class="sr-only">Message</label>
+      <textarea id="input" rows="1" placeholder="Ask the agent anything…" required></textarea>
+      <button id="send" type="submit" class="btn primary" aria-label="Send">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </button>
+      <button id="stop" type="button" class="btn stop" hidden>Stop</button>
+    </form>
+    <p class="hint muted">Powered by Groq, LangChain and FastAPI. The agent can make mistakes, so check important facts.</p>
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+# Secrets
+.env
+
+# The original prototype notebook contains hardcoded API keys.
+# The cleaned copy lives in notebooks/.
+/Copy of agents-in-langchain.ipynb
+
+# Python
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+
+# Editors / OS
+.vscode/
+.idea/
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
